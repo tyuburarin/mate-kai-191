@@ -39,3 +39,9 @@ Morphe Manager が「記憶したパッチ選択をバージョン互換より�
 - `patchInlineSettingsEntry`（ChMate 設定画面への「Haiagaru設定」入口）を、分割パッチ「テーマ・見た目・設定まわり」から本体 `haiagaruPatch`（`haiagaruBytecodePatch`）へ移動。テーマ系を選ばなくても設定入口が常時表示される。
 - 「テーマ・見た目・設定まわり」の説明文から「設定画面の入口」を除去。
 - リリース .mpp は classes.dex の smali 編集で同変更を反映（PC ビルドなし）。本体 execute 先頭に呼び出しを追加し、テーマ側の呼び出しを除去、逆アセンブルで検証済み。
+
+## 改訂 2026-11-29: 連投規制の無効化を本体へ追加（191のみ）
+- ChMate 本体組み込みの連投規制（0.8.10.174以降、5ch以外でも作動）は、191 の投稿実行メソッド `o/p9ExternalSyntheticLambda6.b()` 内で難読化先クラスの判定 (Boolean) が true のときに「連投防止のため書き込みをキャンセルしました。5～15分後にもう一度お試しください。」で投稿をキャンセルする仕組み（状態はメモリ上のみ、タスクキルでリセット）。
+- 本体 `haiagaruPatch` の 191 ブロックに `patchLegacy191PostIntervalRestriction()` を追加: 同メソッド内の `Boolean.booleanValue()` 呼び出し（1箇所のみ）の結果レジスタを直後に `const/4 v<reg>, 0x0` で上書きし、規制判定を常時 false 化する。500ms の二重実行ガードと約3秒のリクエスト間隔制御は変更しない。
+- 226/242 の投稿まわりは構造が別で未対応（対象 APK での検証が取れ次第追加）。
+- リリース .mpp は classes.dex の smali 編集で同変更を反映（PC ビルドなし）。新関数の追加＋本体 execute への呼び出し挿入を行い、逆アセンブルで検証済み。
