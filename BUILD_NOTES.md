@@ -1,0 +1,33 @@
+# mate改191（Haiagaru 分割版・ChMate 191 専用バリアント）— ビルド指示（PC Codex 向け）
+
+## 目的
+通常版 mate改（191/226/242 対応）とは別に、ChMate 0.8.10.191 dev 専用のバンドルを作る。
+Morphe Manager が「記憶したパッチ選択をバージョン互換より優先する」挙動のため、バージョンごとにバンドルを分けて対処する（piko / piko-oldx と同じ方針）。
+
+## ベース
+- 上流 areteruhiro/Haiagaru-Morphe の **タグ 1.56.1** を新規チェックアウトすること。
+- この ZIP は mate改 1.56.1 用 overlay（分割31件＋表示名 mate改）への差分込みの完全な overlay。ベースへそのまま上書き適用する。
+
+## 通常版 mate改 overlay からの変更点（この3点だけ）
+1. `patches/src/main/kotlin/app/morphe/patches/chmate/HaiagaruPatch.kt`
+   - `chMateCompatibility` の targets を **0.8.10.191 dev のみ**に絞った（226 / 242 の AppTarget を削除）。分割の内容自体は通常版と同一。
+2. `patches/src/main/kotlin/app/morphe/patches/chmate/ChangeChMatePackageNamePatch.kt`（差し替え追加）
+   - デフォルトのパッケージ名を `jp.co.airfront.android.a2chMate.mate191` に変更（通常版／純正 Haiagaru の `.haiagaru` と衝突させず、第三のアプリとして共存させるため）。
+   - アプリ名のデフォルトを `mate改191` に変更。
+3. `patches/build.gradle.kts`
+   - バンドル表示名を `mate改191` に変更。
+
+## ビルド手順（厳守）
+認証・Android SDK の設定後に、プロジェクトルートで必ずこのコマンドを使うこと：
+
+```
+.\gradlew.bat :patches:buildAndroid --no-daemon --max-workers=1
+```
+
+- 生成物：`patches/build/libs/patches-1.56.1.mpp`
+- **前回の失敗の再発防止**：別タスクでビルドすると生成 .mpp に `classes.dex` が含まれず、Morphe Manager でパッチ0件になる。Android 用バンドルの dex 化は `buildAndroid` タスクの工程に含まれる。
+- ビルド後、生成 .mpp の**ルートに `classes.dex` が存在すること**と、MANIFEST.MF の `Name:` が `mate改191`、`Version:` が `1.56.1` であることを確認し、結果に明記すること。満たさなければ成功として扱わず、その旨を報告すること。
+
+## ルール
+- ソースコードは変更しないこと。コンパイルエラーが出たら、エラー文をそのまま報告すること（勝手に直さない）。
+- 実機確認・動画確認は不要（ユーザーが自分でやる）。報告はコード変更点と生成物の確認結果まで。
