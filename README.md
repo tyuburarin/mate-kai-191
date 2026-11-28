@@ -7,7 +7,7 @@ Morphe Manager が記憶したパッチ選択をバージョン互換より優�
 - 分割31機能は通常版と同一（全てデフォルトOFF）
 - パッケージ名変更パッチのデフォルトを `jp.co.airfront.android.a2chMate.mate191`／アプリ名 `mate改191` に変更済み。純正 ChMate・242 用 Haiagaru（`.haiagaru`）と並べて第三のアプリとしてインストールできる
 - ベース: 上流タグ **1.56.1**（このリポジトリには上流との差分ファイルのみを収録）
-- 収録物: 分割済み `HaiagaruPatch.kt`（targets 絞り込み済み）、`Split*.kt`（31ファイル）、`ChangeChMatePackageNamePatch.kt`（デフォルト変更）、表示名を変更した `patches/build.gradle.kts`
+- 収録物: 分割済み `HaiagaruPatch.kt`（targets 絞り込み済み）、`Split*.kt`（31ファイル）、`ChangeChMatePackageNamePatch.kt`（デフォルト変更）、targets を絞った `ImgurWebUploadPatch.kt`／`VideoViewerPatch.kt`、表示名を変更した `patches/build.gradle.kts`
 - Morphe パッチソースとしても利用可能（ルートの patches-bundle.json）
 
 Original: https://github.com/areteruhiro/Haiagaru-Morphe (GPL-3.0)

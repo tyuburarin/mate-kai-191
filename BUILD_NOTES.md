@@ -9,8 +9,11 @@ Morphe Manager が「記憶したパッチ選択をバージョン互換より�
 - この ZIP は mate改 1.56.1 用 overlay（分割31件＋表示名 mate改）への差分込みの完全な overlay。ベースへそのまま上書き適用する。
 
 ## 通常版 mate改 overlay からの変更点（この3点だけ）
-1. `patches/src/main/kotlin/app/morphe/patches/chmate/HaiagaruPatch.kt`
-   - `chMateCompatibility` の targets を **0.8.10.191 dev のみ**に絞った（226 / 242 の AppTarget を削除）。分割の内容自体は通常版と同一。
+1. 互換 targets を **0.8.10.191 dev のみ**に絞った（226 / 242 の AppTarget を削除）。対象は3ファイル:
+   - `HaiagaruPatch.kt`（`chMateCompatibility`）
+   - `ImgurWebUploadPatch.kt`（`imgurWebCompatibility`）
+   - `VideoViewerPatch.kt`（インラインの Compatibility）
+   バンドル内の全パッチの targets をマネージャーが合算して表示するため、1つでも残すと 226/242 が候補に出続ける。全て絞ること。分割の内容自体は通常版と同一。
 2. `patches/src/main/kotlin/app/morphe/patches/chmate/ChangeChMatePackageNamePatch.kt`（差し替え追加）
    - デフォルトのパッケージ名を `jp.co.airfront.android.a2chMate.mate191` に変更（通常版／純正 Haiagaru の `.haiagaru` と衝突させず、第三のアプリとして共存させるため）。
    - アプリ名のデフォルトを `mate改191` に変更。
