@@ -595,6 +595,14 @@ internal val chMateCompatibility = Compatibility(
         AppTarget(
             version = "0.8.10.191 dev",
             minSdk = 21
+        ),
+        AppTarget(
+            version = "0.8.10.226 dev",
+            minSdk = 23
+        ),
+        AppTarget(
+            version = "0.8.10.242 dev",
+            minSdk = 23
         )
     )
 )
@@ -1690,6 +1698,8 @@ private val haiagaruBytecodePatch = bytecodePatch {
         val profile = profileFor(packageMetadata.versionName)
         // 設定画面の入口は本体に常時含める（旧: テーマ・見た目・設定まわり）
         patchInlineSettingsEntry(packageMetadata.versionName)
+        // 詳細な通信量計測（OkHttp / java.net への受動フック、fail-soft）
+        patchTrafficMeasure()
 
 
         if (packageMetadata.versionName == "0.8.10.191 dev") {
